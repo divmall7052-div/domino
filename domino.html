@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Ordering App</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f5f5f5; }
+    header { background:#0b3d91; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; }
+    .cart { cursor:pointer; }
+    .container { padding:20px; }
+    .menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .card { background:white; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    .card img { width:100%; border-radius:10px; }
+    .card h3 { margin:10px 0; }
+    .card button { background:#e31837; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer; width:100%; }
+    .cart-panel { position:fixed; right:0; top:0; width:300px; height:100%; background:white; box-shadow:-2px 0 6px rgba(0,0,0,0.2); padding:20px; transform:translateX(100%); transition:0.3s; }
+    .cart-panel.active { transform:translateX(0); }
+    .cart-item { display:flex; justify-content:space-between; margin-bottom:10px; }
+    footer { background:#0b3d91; color:white; text-align:center; padding:10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PizzaHub</h1>
+  <div class="cart" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</div>
+</header>
+
+<div class="container">
+  <h2>Our Menu</h2>
+  <div class="menu" id="menu"></div>
+</div>
+
+<div class="cart-panel" id="cartPanel">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <h3>Total: ₹<span id="total">0</span></h3>
+  <button onclick="checkout()">Checkout</button>
+</div>
+
+<footer>
+  <p>© 2026 PizzaHub</p>
+</footer>
+
+<script>
+  const menuData = [
+    { name: "Margherita", price: 199, img: "https://via.placeholder.com/300" },
+    { name: "Farmhouse", price: 299, img: "https://via.placeholder.com/300" },
+    { name: "Peppy Paneer", price: 349, img: "https://via.placeholder.com/300" },
+    { name: "Veg Extravaganza", price: 399, img: "https://via.placeholder.com/300" }
+  ];
+
+  let cart = [];
+
+  function loadMenu() {
+    const menu = document.getElementById("menu");
+    menuData.forEach((item, index) => {
+      menu.innerHTML += `
+        <div class="card">
+          <img src="${item.img}" />
+          <h3>${item.name}</h3>
+          <p>₹${item.price}</p>
+          <button onclick="addToCart(${index})">Add to Cart</button>
+        </div>
+      `;
+    });
+  }
+
+  function addToCart(index) {
+    cart.push(menuData[index]);
+    updateCart();
+  }
+
+  function updateCart() {
+    document.getElementById("cart-count").innerText = cart.length;
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, i) => {
+      total += item.price;
+      cartItems.innerHTML += `
+        <div class="cart-item">
+          <span>${item.name}</span>
+          <span>₹${item.price}</span>
+        </div>
+      `;
+    });
+
+    document.getElementById("total").innerText = total;
+  }
+
+  function toggleCart() {
+    document.getElementById("cartPanel").classList.toggle("active");
+  }
+
+  function checkout() {
+    alert("Order placed successfully!");
+    cart = [];
+    updateCart();
+    toggleCart();
+  }
+
+  loadMenu();
+</script>
+
+</body>
+</html>
